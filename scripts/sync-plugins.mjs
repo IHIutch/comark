@@ -17,6 +17,7 @@ const comarkPluginsDir = join(packagesDir, 'comark', 'dist', 'plugins')
 const frameworkPackages = [
   'comark-vue',
   'comark-react',
+  'comark-astro',
   'comark-svelte',
   'comark-html',
   'comark-ansi',

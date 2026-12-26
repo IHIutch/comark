@@ -1,0 +1,9 @@
+---
+interface Props { count?: number; enabled?: boolean; label?: string; items?: unknown[]; $?: unknown }
+const { count, enabled, label, items } = Astro.props
+---
+<aside data-count-type={typeof count} data-count={count} data-enabled-type={typeof enabled} data-enabled={String(enabled)} data-label={label} data-items={JSON.stringify(items)} data-metadata={String('$' in Astro.props)} data-default={String(Astro.slots.has('default'))}>
+  <header><slot name="title">Fallback title</slot></header>
+  <slot />
+  <footer><slot name="footer" /></footer>
+</aside>

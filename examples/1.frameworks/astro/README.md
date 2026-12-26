@@ -1,12 +1,12 @@
 # Astro blog with Comark
 
-This example renders Markdown blog posts with Astro content collections, Zod frontmatter schemas, and React components via `@comark/react`.
+This example renders Markdown blog posts with Astro content collections, Zod frontmatter schemas, and Astro components via `@comark/astro`.
 
 ## How it works
 
 - **Content collections**: `src/content.config.ts` loads `.md` files from `src/content/posts/` with Astro's `glob()` loader and validates frontmatter (`title`, `description`, `pubDate`, and `tags`) with Zod.
 - **Comark parsing**: `src/pages/posts/[...id].astro` passes `post.body` to `parseMarkdown()` with `shiki()` to build a `MarkdownDocument`.
-- **Server rendering**: `MarkdownDocument` from `@comark/react` renders the document and custom components such as `Alert` to static HTML at build time, with zero client-side JavaScript.
+- **Server rendering**: `MarkdownDocument` from `@comark/astro` renders the document and custom components such as `Alert` to static HTML at build time, with zero client-side JavaScript.
 
 ## Run locally
 
@@ -19,4 +19,4 @@ pnpm dev:astro
 ## Documentation
 
 - [Comark documentation](https://comark.dev)
-- [React rendering](https://comark.dev/rendering/react)
+- [Astro rendering](https://comark.dev/rendering/astro)

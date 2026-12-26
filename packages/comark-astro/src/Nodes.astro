@@ -1,0 +1,14 @@
+---
+import type { Node } from 'comark'
+import Element from './Element.astro'
+import type { RenderContext } from './types.js'
+
+interface Props {
+  nodes: Node[]
+  context: RenderContext
+}
+const { nodes, context } = Astro.props
+---
+{nodes.map(node => typeof node === 'string'
+  ? node
+  : node[0] === null ? null : <Element node={node} context={context} />)}

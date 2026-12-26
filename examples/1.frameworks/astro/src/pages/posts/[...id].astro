@@ -2,11 +2,11 @@
 import { getCollection } from 'astro:content'
 import { parseMarkdown } from 'comark'
 import Layout from '../../layouts/Layout.astro'
-import { MarkdownDocument } from '@comark/react'
+import { MarkdownDocument } from '@comark/astro'
 import githubDark from '@shikijs/themes/github-dark'
 import githubLight from '@shikijs/themes/github-light'
 import shiki from '@comark/plugin-shiki'
-import Alert from '../../components/Alert'
+import Alert from '../../components/Alert.astro'
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts')
@@ -45,6 +45,8 @@ const document = await parseMarkdown(post.body!, {
         </div>
       </div>
     </header>
-    <MarkdownDocument value={document} className="prose" components={{ Alert }} />
+    <div class="prose">
+      <MarkdownDocument value={document} components={{ Alert }} />
+    </div>
   </article>
 </Layout>

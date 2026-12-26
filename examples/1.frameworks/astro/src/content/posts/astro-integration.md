@@ -1,11 +1,11 @@
 ---
 title: Integrating Comark with Astro
-description: How this blog pairs Astro content collections with Comark and React components.
+description: How this blog pairs Astro content collections with Comark and Astro components.
 pubDate: 2026-01-10
 tags: [comark, astro, integration]
 ---
 
-This example pairs Astro content collections with `parseMarkdown()` and `@comark/react`.
+This example pairs Astro content collections with `parseMarkdown()` and `@comark/astro`.
 
 ## How it works
 
@@ -14,15 +14,15 @@ Instead of Astro's default remark and rehype pipeline, each post route parses ra
 1. **Define collections**: load `.md` files with Astro's `glob()` loader and validate frontmatter with Zod.
 2. **Read the raw body**: access the unparsed Markdown string on `post.body`.
 3. **Parse with Comark**: call `parseMarkdown()` with `shiki()` to produce a `MarkdownDocument`.
-4. **Render on the server**: pass the document to `MarkdownDocument` from `@comark/react` along with custom components.
+4. **Render on the server**: pass the document to `MarkdownDocument` from `@comark/astro` along with custom components.
 
 ```astro
 ---
 import { getCollection } from 'astro:content'
 import { parseMarkdown } from 'comark'
-import { MarkdownDocument } from '@comark/react'
+import { MarkdownDocument } from '@comark/astro'
 import shiki from '@comark/plugin-shiki'
-import Alert from '../../components/Alert'
+import Alert from '../../components/Alert.astro'
 
 const document = await parseMarkdown(post.body!, {
   plugins: [shiki()],
@@ -38,17 +38,13 @@ Astro runs `parseMarkdown()` and renders `MarkdownDocument` at build time, so no
 
 ## Custom components
 
-Map custom React components through the `components` prop on `MarkdownDocument`. Each component receives resolved attributes as props and nested Markdown as `children`:
+Map `Alert.astro` through the `components` prop. Astro passes attributes as props and renders the Markdown body through the default slot.
 
-```tsx
-export default function Alert({ type = 'info', children }: {
-  type?: 'info' | 'warning' | 'success' | 'danger'
-  children?: React.ReactNode
-}) {
-  return (
-    <div className={`alert alert-${type}`} role="alert">
-      {children}
-    </div>
-  )
-}
+```astro
+---
+const { type = 'info' } = Astro.props
+---
+<div class={`alert alert-${type}`} role="alert">
+  <slot />
+</div>
 ```

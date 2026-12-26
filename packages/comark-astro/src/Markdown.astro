@@ -1,0 +1,12 @@
+---
+import { parseMarkdown } from 'comark'
+import MarkdownDocument from './MarkdownDocument.astro'
+import type { MarkdownProps } from './types.js'
+
+type Props = MarkdownProps
+const { value, options, plugins, unwrap, ...renderOptions } = Astro.props
+const document = typeof value === 'string'
+  ? await parseMarkdown(value, { ...options, plugins, unwrap: unwrap || options?.unwrap })
+  : value
+---
+<MarkdownDocument value={document} {...renderOptions} />

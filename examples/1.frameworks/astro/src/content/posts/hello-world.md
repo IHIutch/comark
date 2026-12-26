@@ -10,18 +10,18 @@ Welcome to this blog built with **Comark** and Astro content collections.
 Comark adds component and attribute syntax to Markdown while rendering everything on the server during `astro build`.
 
 ::alert{type="info"}
-This alert renders through a custom React component on the server, with no client-side bundle.
+This alert renders through a custom Astro component on the server, with no client-side bundle.
 ::
 
 ## Why pair Comark with Astro
 
 - **Server-rendered**: `parseMarkdown()` and `MarkdownDocument` run at build time and emit static HTML.
 - **Typed frontmatter**: Astro content collections validate post metadata with Zod schemas.
-- **Component syntax**: write `::alert{type="info"}` blocks directly in `.md` files and render them with React components.
+- **Component syntax**: write `::alert{type="info"}` blocks directly in `.md` files and render them with Astro components.
 
 ```ts
 import { parseMarkdown } from 'comark'
-import { MarkdownDocument } from '@comark/react'
+import { MarkdownDocument } from '@comark/astro'
 
 const document = await parseMarkdown(markdown)
 // <MarkdownDocument value={document} components={{ Alert }} />

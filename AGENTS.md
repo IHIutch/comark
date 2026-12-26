@@ -20,6 +20,7 @@ Comark (`comark`) parses CommonMark and GitHub Flavored Markdown (GFM) into a co
 │   ├── comark-html/      # HTML string renderer (@comark/html)
 │   ├── comark-ansi/      # ANSI terminal renderer (@comark/ansi)
 │   ├── comark-vue/       # Vue 3 renderer, Vite plugin, Nuxt module (@comark/vue)
+│   ├── comark-astro/       # Astro server renderer
 │   ├── comark-react/     # React renderer (@comark/react)
 │   ├── comark-svelte/    # Svelte 5 renderer (@comark/svelte)
 │   ├── comark-angular/   # Angular 21+ renderer (@comark/angular)
@@ -133,6 +134,10 @@ Vue 3 renderer (`Markdown`, `MarkdownDocument`, `defineMarkdownComponent`, `defi
 - `<Markdown>` is an async setup component and needs a `<Suspense>` boundary in Vue apps.
 - `@comark/vue/vite` transforms `<slot unwrap>` in custom Markdown components and optionally auto-registers `components/prose/*.vue`.
 - `modules: ['@comark/vue']` in Nuxt resolves `@comark/vue/nuxt`. It auto-imports `Markdown` and `MarkdownDocument` from `@comark/vue/components/*`, `defineMarkdownComponent` from `@comark/vue/components/Markdown`, `defineMarkdownDocumentComponent` from `@comark/vue/components/MarkdownDocument` (so `<MarkdownDocument>` alone never bundles the parser), and `parseMarkdown` / `createMarkdownParser` (in app and server routes), enables Nuxt UI prose components when `@nuxt/ui` is installed, and registers `@comark/vue/vite` with `prose: false`. It does not register `~/components/prose`. `@nuxt/kit` and `@nuxt/schema` are optional peer dependencies.
+
+### `@comark/astro` (`packages/comark-astro/`)
+
+Astro renders `Markdown` and `MarkdownDocument` at build time or on the server. Ship the Astro source for the consuming app to compile. Run `pnpm dev:astro` for the content collections example.
 
 ### `@comark/react` (`packages/comark-react/`)
 

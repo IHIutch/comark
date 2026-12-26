@@ -14,7 +14,7 @@ Each example wires Comark into a framework or build setup, with its full source 
 
 ::card-group{cols="2"}
   :::card{icon="i-simple-icons:astro" title="Astro" to="/examples/frameworks/astro"}
-  Render a Markdown blog with Astro content collections, Zod schemas, and React components.
+  Render a Markdown blog with Astro content collections, Zod schemas, and native Astro components.
   :::
   :::card{icon="i-simple-icons:nextdotjs" title="Next.js" to="/examples/frameworks/nextjs"}
   Render a Markdown blog with the Next.js App Router and React Server Components.

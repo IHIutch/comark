@@ -153,6 +153,7 @@ const html = await renderHtml(chatMessage)
 |---|---|
 | [`comark`](https://comark.dev/reference/parse) | Core parser, AST utilities, and plugins |
 | [`@comark/vue`](https://comark.dev/rendering/vue) | Vue 3 renderer and Nuxt module |
+| [`@comark/astro`](https://comark.dev/rendering/astro) | Astro components for static and server rendering |
 | [`@comark/react`](https://comark.dev/rendering/react) | React renderer (Next.js, Server Components) |
 | [`@comark/svelte`](https://comark.dev/rendering/svelte) | Svelte 5 renderer |
 | [`@comark/angular`](https://comark.dev/rendering/angular) | Angular 21+ renderer |

@@ -1,0 +1,33 @@
+---
+import { Markdown, MarkdownDocument } from '@comark/astro'
+import { parseMarkdown } from 'comark'
+import CounterWrapper from '../components/CounterWrapper.astro'
+import RequestCard from '../components/RequestCard.astro'
+
+const label = Astro.url.searchParams.get('label') ?? 'Visitor'
+const initial = Number(Astro.url.searchParams.get('initial') ?? 2)
+const source = `::request-card{:label="data.label"}
+Request **body**.
+
+::counter{:initial="data.initial" :label="data.label"}
+Nested **island content**.
+#title
+Counter title
+::
+
+#title
+Request title
+::`
+const document = await parseMarkdown('::counter{:initial="5" :label="data.label"}\nDocument **island content**.\n::')
+const components = { RequestCard, counter: CounterWrapper }
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Installed consumer</title></head>
+  <body>
+    <main>
+      <div id="markdown"><Markdown value={source} components={components} data={{ label, initial }} /></div>
+      <div id="document"><MarkdownDocument value={document} components={components} data={{ label }} /></div>
+    </main>
+  </body>
+</html>

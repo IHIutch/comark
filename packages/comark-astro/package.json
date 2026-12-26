@@ -1,0 +1,49 @@
+{
+  "name": "@comark/astro",
+  "version": "0.11.0",
+  "description": "Native Astro components for Comark documents",
+  "homepage": "https://comark.dev/rendering/astro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/comarkdown/comark.git"
+  },
+  "files": [
+    "src",
+    "dist/plugins"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./Markdown.astro": "./src/Markdown.astro",
+    "./MarkdownDocument.astro": "./src/MarkdownDocument.astro",
+    "./parse": "./src/parse.ts",
+    "./plugins/*": "./dist/plugins/*.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../scripts/sync-plugins.mjs",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:integration": "node test/integration.mjs"
+  },
+  "dependencies": {
+    "comark": "workspace:*"
+  },
+  "devDependencies": {
+    "@astrojs/check": "catalog:",
+    "astro": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.9"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

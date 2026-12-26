@@ -79,6 +79,7 @@
   "resolutions": {
     "@comark/angular": "workspace:*",
     "@comark/ansi": "workspace:*",
+    "@comark/astro": "workspace:*",
     "@comark/html": "workspace:*",
     "@comark/nuxt": "workspace:*",
     "@comark/react": "workspace:*",

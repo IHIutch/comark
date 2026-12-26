@@ -1,0 +1,9 @@
+---
+import Nodes from './Nodes.astro'
+import type { MarkdownDocumentProps } from './types.js'
+
+type Props = MarkdownDocumentProps
+const { value, components = {}, transformNode, data = {} } = Astro.props
+const renderData = { frontmatter: value.frontmatter, meta: value.meta, data, props: {} }
+---
+<Nodes nodes={value.nodes} context={{ components, transformNode, renderData }} />

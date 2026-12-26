@@ -1,0 +1,12 @@
+---
+import Counter from './Counter'
+interface Props { initial: number; label: string }
+const { initial, label } = Astro.props
+---
+<section class="counter-wrapper">
+  <header><slot name="title" /></header>
+  <Counter client:load initial={initial} label={label}><slot /></Counter>
+</section>
+<style>
+  .counter-wrapper { padding: 12px; background-color: rgb(238, 242, 255); }
+</style>

@@ -1,0 +1,17 @@
+---
+interface Props { type?: string; count?: number; enabled?: boolean }
+const { type = 'info', count, enabled } = Astro.props
+---
+<aside class="callout" data-type={type} data-count={count} data-enabled={String(enabled)}>
+  {Astro.slots.has('title') && <header><slot name="title" /></header>}
+  <div><slot /></div>
+  {Astro.slots.has('footer') && <footer><slot name="footer" /></footer>}
+</aside>
+<style>
+  .callout { border-left: 4px solid #6366f1; padding: 1rem 1.5rem; background: #eef2ff; border-radius: .5rem; }
+  header { font-weight: 700; margin-bottom: .5rem; }
+  footer { margin-top: .75rem; color: #475569; font-size: .875rem; }
+</style>
+<script>
+  document.querySelectorAll('.callout').forEach(el => el.setAttribute('data-ready', 'true'))
+</script>

@@ -22,7 +22,7 @@ catalog:
   # AI
   "@ai-sdk/gateway": ^4.0.167
   "@ai-sdk/vue": ^4.0.195
-  "@astrojs/react": ^7.1.10
+  "@astrojs/check": ^0.9.12
   "@clack/prompts": ^1.9.0
 
   # Misc
