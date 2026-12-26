@@ -707,9 +707,6 @@ importers:
       astro:
         specifier: 'catalog:'
         version: 7.5.2(@types/node@26.6.12)(@vercel/functions@3.13.0(ws@8.23.4))(db0@0.3.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
-      comark:
-        specifier: workspace:*
-        version: link:../../../packages/comark
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -1734,9 +1731,6 @@ importers:
       astro:
         specifier: 'catalog:'
         version: 7.5.2(@types/node@26.6.12)(@vercel/functions@3.13.0(ws@8.23.4))(db0@0.3.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
-      playwright:
-        specifier: 'catalog:'
-        version: 1.66.1
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

@@ -19,7 +19,7 @@ Instead of Astro's default remark and rehype pipeline, each post route parses ra
 ```astro
 ---
 import { getCollection } from 'astro:content'
-import { parseMarkdown } from 'comark'
+import { parseMarkdown } from '@comark/astro/parse'
 import { MarkdownDocument } from '@comark/astro'
 import shiki from '@comark/plugin-shiki'
 import Alert from '../../components/Alert.astro'

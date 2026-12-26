@@ -2,7 +2,7 @@
 import type { ElementNode, Node } from 'comark'
 import { applyNodeTransforms, isHtmlVoidElement, pascalCase, resolveAttributes, toNativeAttributes } from 'comark/utils'
 import Nodes from './Nodes.astro'
-import type { RenderContext } from './types.js'
+import type { RenderContext } from '../types.ts'
 
 interface Props {
   node: ElementNode
@@ -17,51 +17,58 @@ const tag = transformed?.tag ?? originalTag
 const resolved = transformed?.props ?? ownProps
 const as = transformed ? resolved.as : attrs.as
 
-function lookup(name: string) {
+function resolveComponent(name: string) {
   const pascal = pascalCase(name)
   for (const key of [`Prose${pascal}`, pascal, name]) {
     if (Object.hasOwn(components, key) && components[key]) return components[key]
   }
 }
-const mapped = parent?.[0] === 'pre' ? undefined
-  : (typeof as === 'string' && as && lookup(as)) || lookup(tag)
-const Tag = mapped || tag
-const native = mapped ? undefined : toNativeAttributes(tag, node, resolved)
+const customComponent = parent?.[0] === 'pre' ? undefined
+  : (typeof as === 'string' && as && resolveComponent(as)) || resolveComponent(tag)
+const Tag = customComponent || tag
+const native = customComponent ? undefined : toNativeAttributes(tag, node, resolved)
 const props = native ? Object.fromEntries(Object.entries(native).map(([key, value]) => {
   const structured = value !== null && typeof value === 'object'
   return [key, structured && key !== 'style' && key !== 'class:list' ? JSON.stringify(value) : value]
 })) : resolved
-const hasProps = resolved !== ownProps || Object.keys(attrs).some(key => key !== '$')
+const hasOwnAttrs = resolved !== ownProps || Object.keys(attrs).some(key => key !== '$')
 const childContext = {
   ...context,
   parent: node,
-  renderData: hasProps ? { ...renderData, props: resolved } : renderData,
+  renderData: hasOwnAttrs ? { ...renderData, props: resolved } : renderData,
 }
 const slots: Record<string, Node[]> = Object.create(null)
-const regular: Node[] = []
+const regularChildren: Node[] = []
+let defaultIndex = 0
 for (const child of children) {
-  if (Array.isArray(child) && child[0] === null) continue
-  if (mapped && Array.isArray(child) && child[0] === 'template') {
+  if (customComponent && Array.isArray(child) && child[0] === 'template') {
     const name = typeof child[1].name === 'string' && child[1].name
       || Object.keys(child[1]).find(key => key.startsWith('#'))?.slice(1)
-    if (!name) {
-      regular.push(child)
+    if (name) {
+      const [, , ...content] = child
+      // Astro exposes slot names as properties on Astro.slots.
+      if (name === 'has' || name === 'render' || Object.hasOwn(Object.prototype, name)) {
+        regularChildren.push(...content)
+      } else {
+        if (name === 'default') defaultIndex = regularChildren.length
+        slots[name] = content
+      }
       continue
     }
-    // Astro exposes slot names as properties on Astro.slots.
-    const reserved = name === 'has' || name === 'render' || Object.hasOwn(Object.prototype, name)
-    const [, , ...content] = child
-    if (reserved) regular.push(...content)
-    else slots[name] = content.filter(item => typeof item === 'string' || item[0] !== null)
-  } else {
-    regular.push(child)
   }
+  regularChildren.push(child)
 }
-if (regular.length) slots.default = regular
+if (slots.default) regularChildren.splice(defaultIndex, 0, ...slots.default)
+slots.default = regularChildren
+
+// Comment-only slots must leave Astro's fallback content intact.
+const populatedSlots = Object.entries(slots).filter(([, nodes]) =>
+  nodes.some(node => typeof node === 'string' || node[0] !== null)
+)
 ---
-{!mapped && isHtmlVoidElement(tag) ? <Tag {...props} /> : (
+{!customComponent && isHtmlVoidElement(tag) ? <Tag {...props} /> : (
   <Tag {...props}>
-    {Object.entries(slots).filter(([, nodes]) => nodes.length > 0).map(([name, nodes]) => (
+    {populatedSlots.map(([name, nodes]) => (
       <Fragment slot={name}><Nodes nodes={nodes} context={childContext} /></Fragment>
     ))}
   </Tag>

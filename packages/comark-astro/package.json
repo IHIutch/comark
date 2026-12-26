@@ -16,8 +16,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./Markdown.astro": "./src/Markdown.astro",
-    "./MarkdownDocument.astro": "./src/MarkdownDocument.astro",
+    "./components/Markdown.astro": "./src/components/Markdown.astro",
+    "./components/MarkdownDocument.astro": "./src/components/MarkdownDocument.astro",
     "./parse": "./src/parse.ts",
     "./plugins/*": "./dist/plugins/*.js"
   },
@@ -25,10 +25,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node ../../scripts/sync-plugins.mjs",
     "check": "astro check",
-    "test": "vitest run",
-    "test:integration": "node test/integration.mjs"
+    "test": "vitest run"
   },
   "dependencies": {
     "comark": "workspace:*"
@@ -36,7 +34,6 @@
   "devDependencies": {
     "@astrojs/check": "catalog:",
     "astro": "catalog:",
-    "playwright": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

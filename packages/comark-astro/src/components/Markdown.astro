@@ -1,7 +1,7 @@
 ---
 import { parseMarkdown } from 'comark'
 import MarkdownDocument from './MarkdownDocument.astro'
-import type { MarkdownProps } from './types.js'
+import type { MarkdownProps } from '../types.ts'
 
 type Props = MarkdownProps
 const { value, options, plugins, unwrap, ...renderOptions } = Astro.props

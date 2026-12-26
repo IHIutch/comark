@@ -4,12 +4,12 @@ Guidance for AI agents working in the Comark monorepo.
 
 ## Project overview
 
-Comark (`comark`) parses CommonMark and GitHub Flavored Markdown (GFM) into a compact, serializable `MarkdownDocument` and renders it to HTML, ANSI, Vue, React, Svelte, Angular, or back to Markdown.
+Comark (`comark`) parses CommonMark and GitHub Flavored Markdown (GFM) into a compact, serializable `MarkdownDocument` and renders it to HTML, ANSI, Vue, React, Astro, Svelte, Angular, or back to Markdown.
 
 - Synchronous parser factory and async parsing built on `markdown-exit` (a TypeScript rewrite of `markdown-it`)
 - Incremental streaming and `autoCloseMarkdown()` for incomplete LLM output
 - Block and inline component syntax (`::alert`, `:badge`), inline attributes (`{.class #id}`), and plugins
-- Framework-free renderers (`@comark/html`, `@comark/ansi`) and UI renderers (`@comark/vue`, `@comark/react`, `@comark/svelte`, `@comark/angular`)
+- Framework-free renderers (`@comark/html`, `@comark/ansi`) and UI renderers (`@comark/vue`, `@comark/react`, `@comark/astro`, `@comark/svelte`, `@comark/angular`)
 
 ## Monorepo structure
 
@@ -20,7 +20,7 @@ Comark (`comark`) parses CommonMark and GitHub Flavored Markdown (GFM) into a co
 │   ├── comark-html/      # HTML string renderer (@comark/html)
 │   ├── comark-ansi/      # ANSI terminal renderer (@comark/ansi)
 │   ├── comark-vue/       # Vue 3 renderer, Vite plugin, Nuxt module (@comark/vue)
-│   ├── comark-astro/       # Astro server renderer
+│   ├── comark-astro/     # Astro renderer (@comark/astro)
 │   ├── comark-react/     # React renderer (@comark/react)
 │   ├── comark-svelte/    # Svelte 5 renderer (@comark/svelte)
 │   ├── comark-angular/   # Angular 21+ renderer (@comark/angular)
@@ -244,7 +244,7 @@ import {
 import { noopTracer, withSpan } from 'comark/utils/trace'
 import { parseYaml, stringifyYaml } from 'comark/utils/yaml'
 
-// Core plugins (also re-exported from @comark/{html,ansi,vue,react,svelte,angular}/plugins/*)
+// Core plugins (also re-exported from @comark/{html,ansi,vue,react,astro,svelte,angular}/plugins/*)
 import emoji from 'comark/plugins/emoji'
 import toc from 'comark/plugins/toc'
 import alert from 'comark/plugins/alert'
@@ -282,6 +282,7 @@ import jsonRender, { parseJsonRenderSpec } from '@comark/plugin-json-render'
 import { createHtmlRenderer, renderHtml, renderHtmlFromDocument } from '@comark/html'
 import { createAnsiRenderer, createAnsiPrinter, printAnsi, renderAnsi, renderAnsiFromDocument } from '@comark/ansi'
 import { Markdown, MarkdownDocument, defineMarkdownComponent } from '@comark/vue' // also @comark/react
+import { Markdown, MarkdownDocument } from '@comark/astro'
 import { Markdown, MarkdownDocument } from '@comark/svelte'
 import { MarkdownAsync } from '@comark/svelte/async'
 import { Markdown, MarkdownDocument, defineMarkdownComponent, provideMarkdown, MARKDOWN_CONFIG } from '@comark/angular'
@@ -345,7 +346,7 @@ Contract: `packages/comark/SPEC/HTML/README.md`.
 
 ### Stream effects (`comark/effects`)
 
-Every framework renderer accepts a single `effects` prop (there are no `caret` or `fade` props; users import `caret()` and `fade()` from `comark/effects`) and applies it through one `createStreamRenderer()` per component instance, in array order. Put `pace()` first and `caret()` last.
+Every streaming framework renderer accepts a single `effects` prop (there are no `caret` or `fade` props; users import `caret()` and `fade()` from `comark/effects`) and applies it through one `createStreamRenderer()` per component instance, in array order. Put `pace()` first and `caret()` last.
 
 - `fade()` staggers words by 30ms by default and treats each Han/kana character and each `FADE_UNIT_TAGS` element (`img`, `hr`, `input`, counted as one `\uFFFC` character of fadeable text) as its own word. It stamps those elements and new `li` items (`comark-fade-marker` plus `--comark-fade-*` custom properties for `::marker`) instead of wrapping them; stamps merge away with the block's spans.
 - `fade()` and `typewriter()` never pace; users compose `[pace(), fade()]`. Later effects see `context.backlog` while an earlier effect still holds text back, and `fade` uses it to hold a partially released word.
@@ -411,7 +412,7 @@ Update documentation alongside code changes:
 - `docs/content/`:
   - `1.getting-started/`: installation, introduction, document model
   - `2.syntax/`: Markdown, component, attribute, and frontmatter syntax
-  - `3.rendering/`: HTML, Vue, React, Svelte, Angular, and ANSI renderers
+  - `3.rendering/`: HTML, Vue, React, Astro, Svelte, Angular, and ANSI renderers
   - `4.plugins/`: default, built-in, official, and custom plugins
   - `5.reference/`: parse, render, auto-close, and API cheat sheet
   - `7.kb/`: rationale, MDC/MDX migration guides, Twoslash, custom code blocks

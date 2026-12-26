@@ -1,20 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
-import { parseMarkdown } from 'comark'
-import type { MarkdownDocument as Document, NodeTransform } from 'comark'
+import { parseMarkdown } from '@comark/astro/parse'
+import type { MarkdownDocument as Document } from '@comark/astro/parse'
+import type { MarkdownProps, NodeTransform } from '@comark/astro'
 import security from '@comark/astro/plugins/security'
 import toc from '@comark/astro/plugins/toc'
 import { Markdown, MarkdownDocument } from '@comark/astro'
 import Probe from './fixtures/Probe.astro'
 import Callout from './fixtures/Callout.astro'
 
-async function render(value: string, extra = {}) {
+async function render(value: MarkdownProps['value'], props: Omit<MarkdownProps, 'value'> = {}) {
   const container = await AstroContainer.create()
-  return container.renderToString(Markdown, { props: { value, ...extra } })
+  return container.renderToString(Markdown, { props: { value, ...props } })
 }
 
 describe('native Astro renderer', () => {
-  it('accepts top-level plugins and unwrap', async () => {
+  it('accepts parser options, top-level plugins and unwrap', async () => {
+    expect(await render('# No ID', { options: { headingIds: false } })).toContain('<h1>No ID</h1>')
     expect(await render('**inline**', { unwrap: true })).toBe('<strong>inline</strong>')
     const html = await render('# Title\n\n:probe{:label="meta.toc.title"}', {
       plugins: [toc({ title: 'Top level' })],
@@ -58,6 +60,14 @@ describe('native Astro renderer', () => {
     expect(html).not.toMatch(/First|note/)
   })
 
+  it('preserves the last explicit default and reserved sections in source order', async () => {
+    const html = await render('::probe\n#default\nOld\n#has\nBefore\n#default\nBody\n#render\nAfter\n::', {
+      components: { probe: Probe },
+    })
+    expect(html).toMatch(/Before.*Body.*After/s)
+    expect(html).not.toContain('Old')
+  })
+
   it('prefers Prose, then PascalCase, then literal keys and honors mapped as', async () => {
     const components = { ProseH2: Probe, H2: Callout, h2: Callout, Card: Probe, card: Callout }
     expect(await render('## Title', { components })).toContain('data-metadata=')
@@ -84,7 +94,7 @@ describe('native Astro renderer', () => {
         ],
       ],
     }
-    const html = await render('', { value, components: { probe: Probe } })
+    const html = await render(value, { components: { probe: Probe } })
     expect(html).toContain('<header>Heading</header>')
     expect(html.match(/data-label="outer"/g)).toHaveLength(2)
   })
@@ -184,15 +194,6 @@ label: A frontmatter label
     expect(html).toContain('data-label="A frontmatter label"')
     expect(html).toContain('data-count="7"')
     expect(html).toContain('data-items="[&quot;a&quot;,&quot;b&quot;]"')
-  })
-
-  it('passes parser plugins and options through', async () => {
-    const html = await render('# Heading\n\n::probe{:label="meta.toc.title"}\n::', {
-      plugins: [toc({ title: 'Document contents' })],
-      components: { probe: Probe },
-    })
-    expect(html).toContain('data-label="Document contents"')
-    expect(await render('# No ID', { options: { headingIds: false } })).toContain('<h1>No ID</h1>')
   })
 
   it('maps code fence metadata to native data attributes', async () => {

@@ -37,4 +37,4 @@ Like `@comark/react`, the renderer looks up `my-callout` in this order: `ProseMy
 
 ## Development
 
-Run `pnpm --filter @comark/astro test` and `pnpm --filter @comark/astro check` from the workspace root. To verify the packed renderer with Node SSR and React islands, run `pnpm build:comark`, `pnpm exec playwright install chromium`, then `pnpm --filter @comark/astro test:integration`.
+Run `pnpm --filter @comark/astro test` and `pnpm --filter @comark/astro check` from the workspace root.

@@ -1,6 +1,6 @@
 ---
 name: comark
-description: 'Comark (Components in Markdown) parser: syntax, AST, Vue/React/Svelte/Angular renderers, plugins, and LLM streaming with auto-close.'
+description: 'Comark (Components in Markdown) parser: syntax, AST, Vue/React/Astro/Svelte/Angular renderers, plugins, and LLM streaming with auto-close.'
 ---
 
 # Comark skill guide
@@ -14,7 +14,7 @@ Comark extends Markdown with block and inline components, attributes, and plugin
 - Fast parsing on `markdown-exit` with markdown-it plugin compatibility
 - Streaming support with incremental block reuse and auto-close for unfinished syntax
 - Block (`::component`) and inline (`:component`) component syntax with props and slots
-- Vue 3, React, Svelte 5, Angular 21+, HTML, and ANSI renderers
+- Vue 3, React, Astro, Svelte 5, Angular 21+, HTML, and ANSI renderers
 - YAML frontmatter extraction into `document.frontmatter`
 - Plugins for Shiki syntax highlighting, KaTeX math, Mermaid diagrams, table of contents, bindings, and XSS sanitization
 - Full TypeScript definitions
@@ -27,6 +27,7 @@ Comark extends Markdown with block and inline components, attributes, and plugin
   - Main parser: `comark`
   - Vue 3 renderer and Nuxt module: `@comark/vue` (`modules: ['@comark/vue']`)
   - React renderer: `@comark/react`
+  - Astro renderer: `@comark/astro`
   - Svelte 5 renderer: `@comark/svelte`
   - Angular 21+ renderer: `@comark/angular`
   - HTML string renderer: `@comark/html`

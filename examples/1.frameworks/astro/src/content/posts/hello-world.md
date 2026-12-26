@@ -20,7 +20,7 @@ This alert renders through a custom Astro component on the server, with no clien
 - **Component syntax**: write `::alert{type="info"}` blocks directly in `.md` files and render them with Astro components.
 
 ```ts
-import { parseMarkdown } from 'comark'
+import { parseMarkdown } from '@comark/astro/parse'
 import { MarkdownDocument } from '@comark/astro'
 
 const document = await parseMarkdown(markdown)
