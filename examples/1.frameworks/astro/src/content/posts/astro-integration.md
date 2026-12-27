@@ -5,35 +5,36 @@ pubDate: 2026-01-10
 tags: [comark, astro, integration]
 ---
 
-This example pairs Astro content collections with `parseMarkdown()` and `@comark/astro`.
+This blog uses Astro content collections for routing and `@comark/astro` to render Markdown.
 
 ## How it works
 
-Instead of Astro's default remark and rehype pipeline, each post route parses raw Markdown directly with Comark:
-
-1. **Define collections**: load `.md` files with Astro's `glob()` loader and validate frontmatter with Zod.
-2. **Read the raw body**: access the unparsed Markdown string on `post.body`.
-3. **Parse with Comark**: call `parseMarkdown()` with `shiki()` to produce a `MarkdownDocument`.
-4. **Render on the server**: pass the document to `MarkdownDocument` from `@comark/astro` along with custom components.
+The `posts` collection loads Markdown files with Astro's `glob()` loader. In `src/pages/posts/[...id].astro`, `getStaticPaths()` passes each post to the page. Use `post.data` for frontmatter and `post.body` for the raw Markdown.
 
 ```astro
 ---
 import { getCollection } from 'astro:content'
-import { parseMarkdown } from '@comark/astro/parse'
-import { MarkdownDocument } from '@comark/astro'
+import { Markdown } from '@comark/astro'
 import shiki from '@comark/plugin-shiki'
 import Alert from '../../components/Alert.astro'
 
-const document = await parseMarkdown(post.body!, {
-  plugins: [shiki()],
-})
+export async function getStaticPaths() {
+  const posts = await getCollection('posts')
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
 ---
 
-<MarkdownDocument value={document} components={{ Alert }} />
+<h1>{post.data.title}</h1>
+<Markdown value={post.body!} plugins={[shiki()]} components={{ Alert }} />
 ```
 
 ::alert{type="info"}
-Astro runs `parseMarkdown()` and renders `MarkdownDocument` at build time, so no JavaScript is sent to the browser for post content.
+Astro renders the post and highlights code at build time, so the browser loads no JavaScript for either step.
 ::
 
 ## Custom components

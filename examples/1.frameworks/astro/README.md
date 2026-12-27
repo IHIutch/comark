@@ -5,8 +5,7 @@ This example renders Markdown blog posts with Astro content collections, Zod fro
 ## How it works
 
 - **Content collections**: `src/content.config.ts` loads `.md` files from `src/content/posts/` with Astro's `glob()` loader and validates frontmatter (`title`, `description`, `pubDate`, and `tags`) with Zod.
-- **Comark parsing**: `src/pages/posts/[...id].astro` passes `post.body` to `parseMarkdown()` with `shiki()` to build a `MarkdownDocument`.
-- **Server rendering**: `MarkdownDocument` from `@comark/astro` renders the document and custom components such as `Alert` to static HTML at build time, with zero client-side JavaScript.
+- **Rendering**: `src/pages/posts/[...id].astro` passes each post from `getStaticPaths()` to the page. `<Markdown>` renders `post.body` at build time with the `Alert` component and Shiki syntax highlighting.
 
 ## Run locally
 

@@ -15,16 +15,16 @@ This alert renders through a custom Astro component on the server, with no clien
 
 ## Why pair Comark with Astro
 
-- **Server-rendered**: `parseMarkdown()` and `MarkdownDocument` run at build time and emit static HTML.
+- **Server-rendered**: `<Markdown>` renders posts at build time and emit static HTML.
 - **Typed frontmatter**: Astro content collections validate post metadata with Zod schemas.
 - **Component syntax**: write `::alert{type="info"}` blocks directly in `.md` files and render them with Astro components.
 
-```ts
-import { parseMarkdown } from '@comark/astro/parse'
-import { MarkdownDocument } from '@comark/astro'
+```astro
+---
+import { Markdown } from '@comark/astro'
+---
 
-const document = await parseMarkdown(markdown)
-// <MarkdownDocument value={document} components={{ Alert }} />
+<Markdown value="Hello **Astro**!" />
 ```
 
 ::alert{type="success"}
